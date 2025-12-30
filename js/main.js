@@ -39,7 +39,7 @@ const totalSlides = track.children.length / 2
 
 function update(withTransition = true) {
   track.style.transition = withTransition ? 'transform 0.5s linear' : 'none'
-//   track.style.transform = `translateX(-${index * slideWidth}px)`
+  track.style.transform = `translateX(-${index * slideWidth}px)`
 }
 
 function nxt() {

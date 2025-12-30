@@ -163,24 +163,99 @@ html {
 }
 
 
+/* Pre Schedule Section */
+
+.preScheduleSectionContent{
+    height: 100%;
+    width: 100%;
+    display: flex;
+}
+
+.colorBlendingSection{
+    height: 100%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.coloredSection{
+    height: 100%;
+    width: 50%;
+    background-color: #DDBFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.coloredSection .subTitle{
+    font-weight: 400;
+    font-style: italic;
+    font-size: 32px;
+    line-height: 150%;
+    color: #9B4DF0;
+}
+
+.coloredSection .heading{
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 130%;
+    color: #000E38;
+}
+
+
+.img{
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.img img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.imgOverlay{
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    background: linear-gradient(to right,
+    rgba(221, 191, 255, 1) 0%,
+    rgba(221, 191, 255, 1) 0%,
+    rgba(221, 191, 255, 0) 20%);
+
+}
+
+
+/* .colorBlendingSection img{
+    height: 100%;
+    width: 50%;
+    object-fit: cover;
+} */
+
+/* .imageSection{
+   
+} */
+
+
 
 
 /* Exhibition Cards Section */
-
 #whatMakesThisExhibitionSection>p{
     font-size: 28px;
     font-weight: 600;
-    color: #000E38;
-    margin:  50px 0 30px;
+    color: #FFFFFF;
+    padding:  50px 0 30px;
     text-align: center;
-
 }
 
 .exhibition {
     width: 100%;
     overflow: hidden;
     gap: 0;
-
 }
 
 .exhibitionCards {
@@ -197,7 +272,7 @@ html {
     aspect-ratio: 1;
     border-radius: 20px;
     display: flex;
-    justify-content: center;
+    gap:30px;
     flex-direction: column;
     font-size: 20px;
     box-shadow: 0 6px 12px rgba(0, 0, 0, .15);
@@ -234,7 +309,7 @@ html {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 10px;
+    padding: 20px;
     
 }
 
@@ -242,11 +317,11 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 30px;
+    height: 60px;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: white;
-    background: purple;
+    border: 1px solid white;
+    background: none;
 }
 
 .move{
@@ -407,4 +482,89 @@ html {
     color: #000E38;
     margin:  50px 0 30px;
     text-align: center;
+}
+
+#premierSchoolFooterSection{
+    display: flex;
+    align-items: center;
+    background-image: url('/assets/background/footerBackground.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+.premierSchoolFooterContent{
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    /* background-color: red; */
+
+}
+
+.premierSchoolContent_logo {
+    height: 120px;
+    aspect-ratio: 1;
+}
+
+.premierSchoolContent_logo img{
+    height: 100%;
+    width: 100%;
+}
+
+.premierSchoolContent_logoAndaddress{
+    display: flex;
+    gap:10px;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    aspect-ratio: 1;
+    background:linear-gradient(to left, #EDDDFF  0%, #DDBFFF 100%);
+    border: 2px;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.logo img{
+    height: 100%;
+}
+
+.address{
+    gap:20px;
+}
+
+.title{
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 150%;
+    letter-spacing: 0%;
+    color:#FFFFFF;
+}
+
+.off_address{
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0%;
+    color: #FFFFFF;
+}
+
+.phoneNumber{
+    display: flex;
+    flex-direction: column;
+}
+
+.followUsOn{
+    display: flex;
+    flex-direction: column;
+}
+
+.followUsOn .icons{
+    display: flex;
+    justify-content: center;
+    gap:20px;
 }
