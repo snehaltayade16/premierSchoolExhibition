@@ -21,65 +21,51 @@ totalCards.addEventListener('scroll', () => {
     dots.forEach((item,index) => {if(index === currentIndex){item.classList.add("active");}else{item.classList.remove("active")}});
 })
 
-// Exhibition Section
+// // Exhibition Section
 
-var exhibition = document.querySelector('.exhibition')
+const track = document.querySelector('[exibition-marquee="wrapper"]')
+const slideWidth = 350
+let index = 0
 
-var exhibitionCards = document.querySelector('.exhibitionCards')
+// clone once
+if (!track.dataset.cloned) {
+  [...track.children].forEach(card => {
+    track.appendChild(card.cloneNode(true))
+  })
+  track.dataset.cloned = 'true'
+}
 
-var slides = document.querySelectorAll('.exhibitionCard')
+const totalSlides = track.children.length / 2
 
-console.log('slides',slides.length)
-
-const slideWidth = 350;
-
-let index = 1;
-
-exhibitionCards.append(slides[0].cloneNode(true))
-exhibitionCards.prepend(slides[slides.length - 1].cloneNode(true))
-
-exhibitionCards.style.transform = `translateX(-${index * slideWidth}px)`;
-
-setInterval(() => {
-    index++;
-    exhibitionCards.style.transform = `translateX(-${index * slideWidth}px)`;
-    exhibitionCards.addEventListener('transitionend', () => {
-        if(index == slides.length + 1){
-            exhibitionCards.style.transition = "none";
-            index = 1;
-            exhibitionCards.style.transform = `translateX(-${slideWidth}px)`;
-            exhibitionCards.offsetHeight; // force reflow
-            exhibitionCards.style.transition = "transform 0.6s ease";
-
-        }
-
-    },{once:true})
-
-}, 2000);
-
-
-function prev() {
-    index--;
-    exhibitionCards.style.transform = `translateX(-${index * slideWidth}px)`;
-
+function update(withTransition = true) {
+  track.style.transition = withTransition ? 'transform 0.5s linear' : 'none'
+//   track.style.transform = `translateX(-${index * slideWidth}px)`
 }
 
 function nxt() {
-    if(index > slides.length){
-        index++;
-    }
-    exhibitionCards.style.transform = `translateX(-${index * slideWidth}px)`;
+  index++
+  update()
+
+  if (index >= totalSlides) {
+    setTimeout(() => {
+      index = 0
+      update(false) // jump back invisibly
+    }, 500)
+  }
 }
 
-// School Logos Cards
+function prev() {
+  if (index > 0) index--
+  update()
+}
 
-// var schoolLogosCards = document.querySelector('.schoolLogosCards')
+setInterval(nxt, 2000)
 
-// const schoolLogosSilderWidth = 100
+// Schools Logos
 
-// var schoolLogosCardsIndex = 1
-
-// setInterval(() =>{
-//     schoolLogosCardsIndex++
-//     schoolLogosCards.style.transform = `translateX(-${schoolLogosCardsIndex * schoolLogosSilderWidth}px)`
-// },2000)
+document.querySelectorAll('[fc-marquee="wrapper"]').forEach(item => {
+    const child = Array.from(item.children)
+    child.forEach(children => {
+        item.appendChild(children.cloneNode(true))
+    })
+})
